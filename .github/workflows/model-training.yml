@@ -14,7 +14,7 @@ jobs:
 
       - name: Check Repository Files
         run: |
-         echo "Current directory:"
+         echo"Current directory:"
          pwd
          echo "Files in repository root:"
          |s -|a
