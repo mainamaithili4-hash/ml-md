@@ -1,4 +1,5 @@
 import joblib
+import numpy as np
 import pandas as pd
 
 #STEP 1: Load the saved model
@@ -9,7 +10,7 @@ def load_model(model_path="best_model.joblib"):
 
 #STEP 2: Create a reusable predictions function
 def make_prediction(model,input_data):
-  prediction = model.prediction(input_data)
+  prediction = model.predict(input_data)
   probabilities = model.predict_proba(input_data)
   result ="Malignant" if prediction[0] == 0 else "Benign"
   return{
