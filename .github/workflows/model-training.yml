@@ -13,7 +13,7 @@ jobs:
    steps:
      - name: Checkout Repository Code
        uses: actions/checkout@v4
-
+       
      - name: Check Repository Files
        run: |
         echo "Current directory:"
@@ -21,7 +21,7 @@ jobs:
         echo "Files in repository root:"
         |s -|a
         echo "Searching for test_model.py:"
-        find. -nme "test_model.py"
+        find. -name "test_model.py"
 
      - name: Checkout Repository code
        uses: actions/checkout@4v
@@ -29,7 +29,7 @@ jobs:
      - name: Set up Python
        uses: actions/setup-python@v5
        with:
-        python-version: '3.0'
+        python-version: '3.10'
 
      - name: Install Dependencies
        run: |
@@ -38,10 +38,15 @@ jobs:
 
      - name: Execute Model Training
        run: python train.py
+
+     - name: Execute Model Tests
+       run: pytest -v test_model.py
+       
      - name: Execute Model Inference
        run: python predict.py
+       
      - name: Upload trained Model
        uses: actions/upload-artifact@v4
        with:
         name: trained-ml-model
-        path: best_mode.joblib
+        path: best_model.joblib
