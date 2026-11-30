@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from sklearn.datasets import load_breast_cancer
-from predict import make_predictions
+from predict import make_prediction
 
 MODEL_PATH ="best_model.joblib"
 #FIXTURE 1: Load the trained model
@@ -21,7 +21,7 @@ def sample_data():
   X = pd.DataFrame(
    data.data,
    columns=data.feature_names
-  )
+ )
   return X.iloc[:5]
 
 #TEST 1: Check whether model loads successfully
