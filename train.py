@@ -125,11 +125,8 @@ for model_name, model in models.items():
     cv=5,
     n_jobs=-1
     )
-
     grid_search.fit(X_train, y_train)
-
     best_models[model_name] = grid_search.best_estimator_
-
     results.append({
       "Model": model_name,
       "Best F1 Score": grid_search.best_score_,
