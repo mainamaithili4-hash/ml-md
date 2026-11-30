@@ -21,7 +21,7 @@ def make_prediction(model,input_data):
   }
 
 #STEP 3: Run a sample prediction when executed directly
-if __name__ == "__main__":
+if __name__== "__main__":
 
 model = load_model()
 data = load_breast_cancer()
