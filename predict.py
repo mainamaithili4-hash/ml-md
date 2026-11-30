@@ -34,11 +34,11 @@ if __name__=="__main__":
   sample_input["mean texture"]=18.0
   sample_input["mean perimeter"]=100.0
   input_df = pd.DataFrame(
-        [sample_input],
-        columns=feature_names
-    )
-    output = make_prediction(model, input_df)
-    print("\nPrediction:", output["prediction"])
-    print("\nPrediction Probabilities:")
-    print("Malignant:",output["probabilities"]["malignant"])
-    print("Benign:",output["probabilities"]["benign"])
+      [sample_input],
+      columns=feature_names
+  )
+  output = make_prediction(model, input_df)
+  print("\nPrediction:", output["prediction"])
+  print("\nPrediction Probabilities:")
+  print("Malignant:",output["probabilities"]["malignant"])
+  print("Benign:",output["probabilities"]["benign"])
