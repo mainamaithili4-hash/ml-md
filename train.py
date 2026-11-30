@@ -124,13 +124,13 @@ for model_name, model in models.items():
     scoring="f1",
     cv=5,
     n_jobs=-1
-   )
-   grid_search.fit(X_train, y_train)
-   best_models[model_name] = grid_search.best_estimator_
-   results.append({
-     "Model": model_name,
-     "Best F1 Score": grid_search.best_score_,
-     "Best Parameters": grid_search.best_params_
+  )
+  grid_search.fit(X_train, y_train)
+  best_models[model_name] = grid_search.best_estimator_
+  results.append({
+    "Model": model_name,
+    "Best F1 Score": grid_search.best_score_,
+    "Best Parameters": grid_search.best_params_
   })
 
     print("Best F1 Score:",
