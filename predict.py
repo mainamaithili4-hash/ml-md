@@ -1,9 +1,9 @@
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn.datasets import load_breast_cancer
 
 #STEP 1: Load the saved model
-from sklearn.datasets import load_breast_cancer
 def load_model(model_path="best_model.joblib"):
     model = joblib.load(model_path)
     return model
@@ -33,9 +33,9 @@ if __name__=="__main__":
   sample_input["mean radius"]=15.0
   sample_input["mean texture"]=18.0
   sample_input["mean perimeter"]=100.0
-      input_df = pd.DataFrame(
-        [sample_input],
-        columns=feature_names
+  input_df = pd.DataFrame(
+      [sample_input],
+      columns=feature_names
     )
     output = make_prediction(model, input_df)
     print("\nPrediction:",output["prediction"])
