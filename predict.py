@@ -4,8 +4,8 @@ import pandas as pd
 #STEP 1: Load the saved model
 from sklearn.datasets import load_breast_cancer
 def load_model(model_path="best_model.joblib"):
-  model = joblib.load(model_path)
-  return model
+    model = joblib.load(model_path)
+    return model
 
 #STEP 2: Create a reusable predictions function
 def make_prediction(model,input_data):
@@ -21,7 +21,8 @@ def make_prediction(model,input_data):
   }
 
 #STEP 3: Run a sample prediction when executed directly
-if_name_== "_main_":
+if __name__ == "__main__":
+
 model = load_model()
 data = load_breast_cancer
 feature_names = data.feature_names
