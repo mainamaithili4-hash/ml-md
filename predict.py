@@ -1,10 +1,13 @@
 import joblib
 import pandas as pd
+
+#STEP 1: Load the saved model
 from sklearn.datasets import load_breast_cancer
 def load_model(model_path="best_model.joblib"):
   model = joblib.load(model_path)
   return model
 
+#STEP 2: Create a reusable predictions function
 def make_prediction(model,input_data):
   prediction = model.prediction(input_data)
   probabilities = model.predict_proba(input_data)
@@ -17,12 +20,14 @@ def make_prediction(model,input_data):
    }
   }
 
+#STEP 3: Run a sample prediction when executed directly
 if_name_=="_main_":
 model = load_model()
 data = load_breast_cancer
 feature_names = data.feature_names
 sample_input = dict(zip(feature_names,data.data[0]))
 
+#Modify a few values for demonstration
 sample_input["mean radius"] = 15.0
 sample_input["mean texture"] = 18.0
 sample_input["mean perimeter"] = 100.0
