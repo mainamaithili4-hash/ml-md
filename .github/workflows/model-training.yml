@@ -24,7 +24,7 @@ jobs:
         find. -name "test_model.py"
 
      - name: Checkout Repository code
-       uses: actions/checkout@4v
+       uses: actions/checkout@v4
 
      - name: Set up Python
        uses: actions/setup-python@v5
